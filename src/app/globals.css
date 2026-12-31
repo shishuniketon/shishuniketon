@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+/* Design tokens. Replace with colours taken from the school logo once received. */
+:root {
+  /* Design tokens */
+  --paper: #F7EFD9;
+  --paper-2: #FBF5E4;
+  --sage: #F1EFE8;
+  --ink: #111111;
+  --muted: #525C57;
+  --line: #E4DFD3;
+  --brand: #C8961E;
+  --brand-deep: #A97A12;
+  --brand-ink: #FFFFFF;
+  --accent: #D4A853;
+  --accent-soft: #EBD7A7;
+  --accent-bright: #F2C230;
+  --on-dark: #E8ECEA;
+  --danger: #A32D2D;
+
+  --f-head: var(--font-heading);
+  --f-body: var(--font-body);
+}
+
+/* English mode swaps both families: Playfair Display + Inter. */
+[data-lang="en"] {
+  --f-head: var(--font-playfair);
+  --f-body: var(--font-inter);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-sage: var(--sage);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-deep: var(--brand-deep);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-bright: var(--accent-bright);
+  --color-on-dark: var(--on-dark);
+  --color-danger: var(--danger);
+  --font-sans: var(--f-body);
+  --font-serif: var(--f-head);
+}
+
+.site-root {
+  font-family: var(--f-body), system-ui, sans-serif;
+}
+.site-root h1,
+.site-root h2,
+.site-root h3 {
+  font-family: var(--f-head), serif;
+}
+.font-playfair {
+  font-family: var(--font-playfair), serif !important;
+}
+
+/* Ticker: slow marquee, paused on hover or focus, static for reduced motion. */
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker 38s linear infinite;
+}
+.ticker:hover .ticker-track,
+.ticker:focus-within .ticker-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track { animation: none; }
+}
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-heading), serif;
+}
+
+/* Hero: the emerald panel belongs to the photo column, so it always frames the photo,
+   whatever the screen width. The slant is a fixed 3rem, not a percentage. */
+.hero-frame {
+  position: relative;
+}
+@media (min-width: 768px) {
+  .hero-frame::before {
+    content: "";
+    position: absolute;
+    top: -5rem;
+    bottom: -4rem;
+    left: -1.5rem;
+    right: -50vw;
+    background: linear-gradient(135deg, #F2DA94 0%, #E3BC5C 55%, #EDCE7E 100%);
+    clip-path: polygon(7rem 0, 100% 0, 100% 100%, 0 100%);
+    z-index: 0;
+  }
+  .hero-frame > * { position: relative; z-index: 1; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: none; }
+}
+.fade-in { animation: fade-in 0.4s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .fade-in { animation: none; }
+}
+/* Marksheet: A4 print layout shared by on-screen view and "Save as PDF". */
+@page {
+  size: A4;
+  margin: 12mm;
+}
+@media print {
+  body { background: #fff; }
+  .no-print { display: none !important; }
+  .sheet { box-shadow: none !important; border: 1px solid #000 !important; }
+}
+
+/* App screens (staff, portal, account, results search): shared form and table look. Layered so utility classes still win. */
+@layer components {
+  .app-surface :where(input:not([type="checkbox"], [type="radio"], [type="hidden"], [type="file"]), select, textarea) {
+    border: 1px solid #D9C58F;
+    border-radius: 0.6rem;
+    background-color: #FDF9EC;
+  }
+  .app-surface :where(input, select, textarea):focus {
+    outline: none;
+    border-color: #C8961E;
+    box-shadow: 0 0 0 3px rgba(200, 150, 30, 0.2);
+  }
+  .app-surface :where(th) {
+    background-color: #F3E6C0;
+    font-weight: 700;
+  }
+  .app-surface :where(table) {
+    border-collapse: collapse;
+  }
+  .app-surface :where(td, th) {
+    border-color: #E8D49A;
+  }
+}
