@@ -12,13 +12,14 @@ import { Navbar, digits } from "@/components/home/navbar";
 import { NoticeTicker } from "@/components/home/notice-ticker";
 import { QuickCards } from "@/components/home/quick-cards";
 import { StatsBar } from "@/components/home/stats-bar";
+import { LoadingSkeleton } from "@/components/loading-screen";
 import { getLang, t } from "@/lib/i18n";
 import { getHomeData } from "@/lib/site/home";
 import { getSystemConfig } from "@/lib/site/school-config";
 
 export default function Home() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-paper" />}>
+    <Suspense fallback={<LoadingSkeleton />}>
       <LangShell>
         <HomeContent />
       </LangShell>
