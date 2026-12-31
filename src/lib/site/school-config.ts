@@ -1,5 +1,5 @@
 import "server-only";
-import { cache } from "react";
+import { cacheLife } from "next/cache";
 import { SCHOOL } from "@/lib/school";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import type { TieBreaker } from "@/lib/grading/types";
@@ -50,7 +50,9 @@ export function tieBreakersFor(order: SystemConfig["tieBreakerOrder"]): TieBreak
 }
 
 /** Reads system-wide school configuration from system_settings, falling back cleanly if table isn't created yet. */
-export const getSystemConfig = cache(async (): Promise<SystemConfig> => {
+export const getSystemConfig = async (): Promise<SystemConfig> => {
+  "use cache";
+  cacheLife("minutes");
   try {
     const { data, error } = await supabaseAdmin().from("system_settings").select("value").eq("key", "config").maybeSingle();
     if (error || !data?.value) return DEFAULT_SYSTEM_CONFIG;
@@ -63,7 +65,7 @@ export const getSystemConfig = cache(async (): Promise<SystemConfig> => {
   } catch {
     return DEFAULT_SYSTEM_CONFIG;
   }
-});
+};
 
 export interface FooterLink {
   id: string;

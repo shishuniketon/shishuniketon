@@ -1,4 +1,4 @@
-import { connection } from "next/server";
+import { cacheLife } from "next/cache";
 import { supabaseAdmin } from "@/lib/supabase/admin";
 import { supabasePublic, type PublicNotice } from "@/lib/supabase/public";
 
@@ -46,7 +46,8 @@ async function safe<T>(run: () => PromiseLike<{ data: unknown; error: unknown }>
 }
 
 export async function getHomeData(): Promise<HomeData> {
-  await connection(); // depends on the current date and live counts, so render per request
+  "use cache";
+  cacheLife("minutes");
   const pub = supabasePublic();
   const admin = supabaseAdmin();
   const today = new Date().toISOString().slice(0, 10);
