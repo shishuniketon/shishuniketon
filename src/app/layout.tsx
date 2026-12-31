@@ -3,10 +3,11 @@ import { Hind_Siliguri, Inter, Noto_Serif_Bengali, Playfair_Display } from "next
 import "./globals.css";
 
 // Bangla: Noto Serif Bengali (headings) + Hind Siliguri (body). English: Playfair Display + Inter.
-const bnBody = Hind_Siliguri({ variable: "--font-body", subsets: ["bengali", "latin"], weight: ["400", "500", "600", "700"] });
-const bnHead = Noto_Serif_Bengali({ variable: "--font-heading", subsets: ["bengali", "latin"], weight: ["500", "700"] });
-const enHead = Playfair_Display({ variable: "--font-playfair", subsets: ["latin"], weight: ["500", "600", "700"] });
-const enBody = Inter({ variable: "--font-inter", subsets: ["latin"] });
+// display: "swap" avoids FOIT (invisible text) while Bengali subsets download.
+const bnBody = Hind_Siliguri({ variable: "--font-body", subsets: ["bengali", "latin"], weight: ["400", "600", "700"], display: "swap" });
+const bnHead = Noto_Serif_Bengali({ variable: "--font-heading", subsets: ["bengali", "latin"], weight: ["500", "700"], display: "swap" });
+const enHead = Playfair_Display({ variable: "--font-playfair", subsets: ["latin"], weight: ["500", "600", "700"], display: "swap" });
+const enBody = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
 
 export const metadata: Metadata = {
   title: "তারাগঞ্জ শিশু নিকেতন · Taragonj Shishu Niketon",
