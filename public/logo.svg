@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Taragonj Shishu Niketon logo">
+  <title>তারাগঞ্জ শিশু নিকেতন</title>
+  <circle cx="200" cy="200" r="196" fill="#FFFFFF"/>
+  <circle cx="200" cy="200" r="188" fill="none" stroke="#1246A0" stroke-width="14"/>
+  <circle cx="200" cy="200" r="168" fill="none" stroke="#0B7A3E" stroke-width="6"/>
+  <circle cx="200" cy="200" r="116" fill="none" stroke="#0B7A3E" stroke-width="5"/>
+  <defs>
+    <path id="top" d="M 60,200 A 140,140 0 0,1 340,200"/>
+    <path id="bottom" d="M 68,200 A 132,132 0 0,0 332,200"/>
+    <path id="innerTop" d="M 105,200 A 95,95 0 0,1 295,200"/>
+  </defs>
+  <text fill="#D92323" font-family="'Noto Serif Bengali','Hind Siliguri',serif" font-size="34" font-weight="700">
+    <textPath href="#top" startOffset="50%" text-anchor="middle">তারাগঞ্জ শিশু নিকেতন</textPath>
+  </text>
+  <text fill="#1246A0" font-family="'Noto Serif Bengali','Hind Siliguri',serif" font-size="30" font-weight="700">
+    <textPath href="#bottom" startOffset="50%" text-anchor="middle">তারাগঞ্জ, রংপুর</textPath>
+  </text>
+  <text fill="#1246A0" font-family="'Hind Siliguri',sans-serif" font-size="15" font-weight="600">
+    <textPath href="#innerTop" startOffset="50%" text-anchor="middle">শিক্ষাই জাতি গড়ার বুনিয়াদ</textPath>
+  </text>
+  <g fill="#D92323">
+    <path d="M 62,200 l 10,-16 l 3.5,11 l 16.5,0 l -13.3,9.5 l 5,12 l -11.7,-7.5 l -11.7,7.5 l 5,-12 l -13.3,-9.5 l 16.5,0 z"/>
+    <path d="M 338,200 l 10,-16 l 3.5,11 l 16.5,0 l -13.3,9.5 l 5,12 l -11.7,-7.5 l -11.7,7.5 l 5,-12 l -13.3,-9.5 l 16.5,0 z"/>
+  </g>
+  <g stroke="#1246A0" stroke-width="5" fill="none" stroke-linejoin="round">
+    <path d="M 140,175 C 160,162 182,162 200,174 C 218,162 240,162 260,175 L 260,255 C 240,242 218,242 200,254 C 182,242 160,242 140,255 Z"/>
+    <path d="M 200,174 L 200,254"/>
+  </g>
+  <text x="170" y="212" text-anchor="middle" fill="#1246A0" font-family="'Noto Serif Bengali',serif" font-size="30" font-weight="700">অ</text>
+  <text x="170" y="242" text-anchor="middle" fill="#1246A0" font-family="serif" font-size="28" font-weight="700">A</text>
+  <text x="230" y="212" text-anchor="middle" fill="#1246A0" font-family="'Noto Serif Bengali',serif" font-size="30" font-weight="700">ক</text>
+  <text x="230" y="242" text-anchor="middle" fill="#1246A0" font-family="serif" font-size="28" font-weight="700">S</text>
+  <text x="200" y="292" text-anchor="middle" fill="#1246A0" font-family="'Hind Siliguri',sans-serif" font-size="17" font-weight="600">স্থাপিত-১৯৮৯</text>
+  <g fill="#0B7A3E">
+    <path d="M 125,235 C 112,232 108,222 112,212 C 120,216 124,224 125,235 Z"/>
+    <path d="M 122,248 C 110,248 105,240 107,230 C 116,232 121,239 122,248 Z"/>
+    <path d="M 275,235 C 288,232 292,222 288,212 C 280,216 276,224 275,235 Z"/>
+    <path d="M 278,248 C 290,248 295,240 293,230 C 284,232 279,239 278,248 Z"/>
+  </g>
+</svg>

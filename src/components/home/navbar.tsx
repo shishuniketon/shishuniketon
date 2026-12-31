@@ -9,18 +9,11 @@ import { NavLinks, type NavItem } from "./nav-links";
 export const digits = (v: string | number, lang: string) => (lang === "bn" ? String(v).replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[Number(d)]) : String(v));
 
 export function Crest({ src, name }: { src?: string; name: string }) {
-  if (src) {
-    return (
-      <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#D9B25A]/80 bg-white p-1 shadow-sm">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src} alt="" width={40} height={40} className="max-h-full max-w-full object-contain" />
-      </span>
-    );
-  }
-  // Placeholder crest until the school supplies its logo.
+  const logoSrc = src || "/logo.svg";
   return (
-    <span aria-hidden className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-2 border-accent bg-[#111111] font-serif text-xl font-bold text-[#F2C230]">
-      {name.slice(0, 1)}
+    <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-[#D9B25A]/80 bg-white p-0.5 shadow-sm">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={logoSrc} alt={name} width={40} height={40} className="max-h-full max-w-full object-contain" />
     </span>
   );
 }

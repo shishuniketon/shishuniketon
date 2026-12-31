@@ -11,6 +11,11 @@ const enBody = Inter({ variable: "--font-inter", subsets: ["latin"] });
 export const metadata: Metadata = {
   title: "তারাগঞ্জ শিশু নিকেতন · Taragonj Shishu Niketon",
   description: "Taragonj Shishu Niketon, Taragonj, Rangpur. EIIN 131028. Play to Class 10 (SSC).",
+  icons: {
+    icon: "/logo.svg",
+    shortcut: "/logo.svg",
+    apple: "/logo.svg",
+  },
 };
 
 /**

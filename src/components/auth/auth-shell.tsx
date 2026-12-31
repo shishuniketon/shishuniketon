@@ -22,9 +22,10 @@ function Crest({ size = 48 }: { size?: number }) {
     <span
       aria-hidden
       style={{ width: size, height: size }}
-      className="flex shrink-0 items-center justify-center rounded-full border-2 border-[#D4A853] bg-[#141414] font-serif text-xl font-bold text-white"
+      className="flex shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-[#D4A853] bg-white p-0.5"
     >
-      ত
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/logo.svg" alt="" className="h-full w-full object-contain" />
     </span>
   );
 }
